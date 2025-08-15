@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Independence Day</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="mazar-bg"></div>
+    <h1>Happy Independence Day!</h1>
+    <div class="bunting">
+        <div class="bunting-flag"></div>
+        <div class="bunting-flag"></div>
+        <div class="bunting-flag"></div>
+        <div class="bunting-flag"></div>
+        <div class="bunting-flag"></div>
+    </div>
+    <div class="flag">
+        <div class="crescent"></div>
+        <div class="star"></div>
+    </div>
+    <button class="heart-button" onclick="releaseHearts()">پاکستان زندہ باد</button>
+    <p>Celebrate the spirit of freedom and unity on this 14th of August, 2025. Pakistan Zindabad!</p>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="firework"></div>
+    <div class="truck-art"></div>
+    <div class="truck-art"></div>
+    <div class="truck-art"></div>
+    <div class="truck-art"></div>
+    <div class="jalebi"></div>
+    <div class="jalebi"></div>
+    <div class="minar"></div>
+    <div class="minar"></div>
+    <div class="kite"></div>
+    <div class="kite"></div>
+    <div class="calligraphy">پاکستان زندہ باد</div>
+    <script>
+        function releaseHearts() {
+            const numHearts = 50; // Increased number of hearts
+            for (let i = 0; i < numHearts; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart' + (Math.random() > 0.5 ? ' white' : '');
+                // Random position across the entire screen
+                heart.style.left = `${Math.random() * window.innerWidth}px`;
+                heart.style.top = `${Math.random() * window.innerHeight}px`;
+                // Random drift direction for horizontal movement
+                heart.style.setProperty('--drift', Math.random() > 0.5 ? 1 : -1);
+                document.body.appendChild(heart);
+
+                // Randomize animation delay and duration for variety
+                heart.style.animationDelay = `${Math.random() * 1}s`;
+                heart.style.animationDuration = `${4 + Math.random() * 2}s`;
+
+                // Remove heart after animation
+                heart.addEventListener('animationend', () => {
+                    heart.remove();
+                });
+            }
+        }
+    </script>
+</body>
+
+</html>
